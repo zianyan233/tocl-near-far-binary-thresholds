@@ -1,0 +1,478 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-.55in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\MS}{\mathrm{MS}^{\#}[\mathbb Q_{\ge 0}]}
+\newcommand{\D}{\mathcal D}
+\newcommand{\M}{\mathcal M}
+\newcommand{\T}{\mathcal D_{\rm tr}}
+\newcommand{\Y}{\mathcal D_{\rm sym}}
+\newcommand{\EX}{\mathrm{ExpTime}}
+\newcommand{\NEX}{\mathrm{NExpTime}}
+\newcommand{\val}[1]{[\![#1]\!]}
+\newcommand{\s}{\mathcal S}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\req}{\mathcal B}
+\title{Two layers suffice for near and far modalities\\
+with binary rational thresholds}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+\normalsize
+We give a deterministic exponential-time decision procedure for
+$\MS$ over metric spaces and over directed distances satisfying
+the triangle inequality. This answers Question (3) in Section 6 of
+Kutz, Wolter, Sturm, Suzuki and Zakharyaschev. Numerical parameters
+are in binary. The key distinction is between the distance needed
+to realize a near witness and the distance allowed for a far one.
+We put each record in at most two layers. Within a layer we use
+differences of distances to sets. Across layers we charge for a
+passage through one rectangle of pairs on which the formula forces
+an upper bound. Point names and zero bounds can identify the two
+copies. The decision procedure uses scalar separators to enforce
+the rectangles without guessing a set of exponentially many records.
+\end{abstract}
+
+\section{The question}
+A distance on a nonempty set $W$ takes finite nonnegative real
+values and satisfies $d(x,y)=0$ exactly for $x=y$. Write $\D$ for
+this class, $\Y$ for its symmetric part, $\T$ for its triangular
+part, and $\M=\Y\cap\T$. Triangular means
+$d(x,z)\le d(x,y)+d(y,z)$ with the indicated order of arguments.
+
+Following \cite[pp.~6--9, 15]{K}, interpret set variables as arbitrary
+subsets of $W$, and location constants as points, not necessarily
+distinct. Terms are built from set variables, singleton terms $\{c\}$,
+Boolean operations and
+\[
+ E^{\le a}S=\{x:\exists y\in S,\ d(x,y)\le a\},\qquad
+ E^{>a}S=\{x:\exists y\in S,\ d(x,y)>a\}.
+\]
+Universal modalities are their Boolean duals. We identify sets and
+their denoting terms when harmless. Formulas are Boolean combinations
+of $c\in S$, $S=T$, $d(c,e)<a$ and $d(c,e)=a$.
+Each $a$ is a nonnegative rational given by a binary numerator and
+positive binary denominator. Satisfiability asks for a space and an
+interpretation making the formula true.
+
+\begin{theorem}\label{main}
+Satisfiability of $\MS$ is $\EX$-complete over each of $\M$ and
+$\T$. In either class every satisfiable input of length $n$ has
+a model with $2^{O(n^2)}$ points and rational distances of $O(n)$
+bits. Over each of $\D$ and $\Y$ satisfiability belongs to $\NEX$.
+\end{theorem}
+
+The last assertion is already a consequence of \cite[Thm.~5.1]{K}:
+translate membership with one free variable, alternating two
+variable symbols under existential quantification. For $>a$ use the
+negation of the disjunction of $<a$ and $=a$ on the same pair.
+For set equality universally quantify the equivalence of the two
+membership tests. The translation has polynomial size. Theorem
+\ref{main} therefore answers the $\NEX$ question for all four
+classes in \href{https://www.inf.unibz.it/~okutz/resources/metric_tocl.pdf\#page=32}{Section 6, (3)} of \cite{K}.
+We do not classify the exact complexity without triangles.
+
+\paragraph{Context.}
+The journal paper, building in part on \cite{J}, proves decidability
+for the two triangular classes and gives $\NEX$ bounds with a
+fixed finite range of integer parameters \cite[Thms.~4.11, 5.2]{K}.
+Kurucz, Wolter and Zakharyaschev \cite[Problem 1]{KWZ} isolate the
+binary version for metric terms. Kontchakov et al.\
+\cite[Thms.~1.10--1.11]{KK} report an $\EX$ bound for unary coding
+and distinguish the binary result for the \emph{different} pair
+$E^{\le a},E^{<a}$; see also \cite{W}. Existence outside a closed
+ball is not the negation of existence inside it. Our algorithm
+handles both existential tests, including zero, and strict tests
+between names. It does not use a bound on the number of distinct
+intermediate radii that is polynomial in their binary lengths.
+
+\section{An integer grid that preserves strict named tests}
+Multiply all distances and thresholds by the product of the input
+denominators. The thresholds are now integers, at most $B$ (take
+$B=0$ if none occur). Let $m$ be the number of distinct constant
+symbols occurring, $L=m+1$, and $H=LB+1$. Each number has $O(n)$
+bits. In what follows replace every integer threshold $a$ by $La$.
+
+\begin{lemma}\label{grid}
+In either triangular class this last input is satisfiable on an
+integer distance space bounded by $H$ if and only if the original
+input is satisfiable.
+\end{lemma}
+\begin{proof}
+For the nontrivial direction use the real distance $d$ after
+denominators have been cleared. On the complete directed graph
+of points put weights
+\[
+ w(u,v)=L\lceil d(u,v)\rceil -
+ \mathbf 1_{\{u,v\text{ both named and }d(u,v)\notin\mathbb Z\}}.
+\]
+A named point interprets some occurring constant. Off the diagonal
+weights are positive: a discount requires two distinct named points.
+Use shortest path distances, truncated above at $H$. Even on an
+infinite set a minimum exists, since path weights are natural
+numbers and the direct edge is available. A minimizing path can
+be taken simple. The triangle inequality survives truncation,
+since $\min(H,r+s)\le\min(H,r)+\min(H,s)$, and symmetry is
+preserved when required.
+
+If $d(u,v)\le a$ the direct edge suffices for the new upper bound.
+If $d(u,v)>a$, the sum $s$ of edge ceilings on any simple path
+is at least $a+1$ by the original triangle inequality. The total
+discount $k$ is at most $m<L$ because the tails of discounted
+edges are distinct named points. Thus $Ls-k>La$, and $H>La$.
+This proves the exact transfer of both modal tests on every pair.
+
+For named endpoints with $d(u,v)<a$, the direct edge costs less
+than $La$: if its ceiling is $a$ it gets a discount. If $d(u,v)\ge a$
+then $s\ge a$; equality requires every edge length on the path
+to be integral, since their sum lies between $a$ and $s$.
+Thus $k=0$ in the equality case, and no path costs less than
+$La$. This also preserves equality at named pairs. Induction
+gives the claim. In the reverse direction simply divide the
+distances by both scale factors.
+\end{proof}
+
+\section{The two distances of a record}
+Here is a finite construction independent of the syntax. Fix
+a nonempty finite set $X$ of records. A list $\s$ of nonempty
+subsets of $X$ is given by membership bits. For $S\in\s$ each
+record $x$ has two labels $r_S(x),l_S(x)$ in $\{0,\ldots,H\}$,
+both zero on $S$ and both strictly positive off $S$.
+They are intended as distances to and from $S$, respectively.
+Write
+\begin{equation}\label{p}
+ p(x,y)=\max\big(\{\mathbf 1_{x\ne y}\}\cup
+ \{r_S(x)-r_S(y),\ l_S(y)-l_S(x): S\in\s\}\big).
+\end{equation}
+Let $\req$ be a list of rectangles $(A,B',w)$ with $A,B'\in\s$
+and $0\le w\le H$ integral. Put
+\begin{equation}\label{q}
+ q(x,y)=\min\big(\{H\}\cup
+ \{r_A(x)+w+l_{B'}(y):(A,B',w)\in\req\}\big).
+\end{equation}
+Empty lists cause no problem. We require:
+\begin{enumerate}
+\item[(i)] For every $x,S$ there are $u,v\in S$ with
+$p(x,u)\le r_S(x)$ and $p(v,x)\le l_S(x)$, respectively.
+\item[(ii)] For every rectangle, $p(u,v)\le w$ for all
+$u\in A$, $v\in B'$.
+\end{enumerate}
+For symmetry also require $r_S=l_S$ and the reverse of every
+rectangle with the same weight.
+
+\begin{lemma}\label{two}
+There is a triangular distance space with a projection onto $X$,
+at most two points over each record, and the following property.
+From \emph{each} point over $x$, the least and greatest distances
+to points over $y$ are $p(x,y)$ and $q(x,y)$. If $q(x,x)=0$ there
+is just one point over $x$. The space is symmetric under the
+additional symmetry conditions.
+\end{lemma}
+\begin{proof}
+The discrete distance and each difference in \eqref{p} satisfy
+the triangle inequality, hence so does their maximum. Also
+$p\le H$. For any rectangle use (i) for a point of $A$ near
+$x$ in the forward direction and a point of $B'$ near $y$ in
+the backward direction. By (ii) and two triangles,
+$p(x,y)\le r_A(x)+w+l_{B'}(y)$. Hence $p\le q$.
+For any $x,y,z$,
+\begin{equation}\label{mixed}
+ q(x,z)\le p(x,y)+q(y,z),\qquad
+ q(x,z)\le q(x,y)+p(y,z).
+\end{equation}
+Indeed, in the first inequality use a minimizing rectangle for
+$q(y,z)$ and $r_A(x)\le p(x,y)+r_A(y)$; in the second use one
+for $q(x,y)$ and $l_{B'}(z)\le l_{B'}(y)+p(y,z)$.
+A minimum supplied by the cap is immediate.
+
+Take $(x,0)$ always and $(x,1)$ precisely if $q(x,x)>0$.
+Use $p$ within each layer and $q$ between layers.
+Separation follows from $q\ge p$ and the rule for the second
+copy. For endpoints in the same layer use the triangle for $p$
+and $p\le q$; for different layers the middle point shares a
+layer with one endpoint, so \eqref{mixed} applies. If $y$ has
+only one copy then $q(x,y)\le p(x,y)+q(y,y)=p(x,y)$.
+Thus both extrema are attained even in this case. Interchanging
+endpoints proves symmetry under the stated conditions.
+\end{proof}
+
+\paragraph{Why a single layer fails.}
+Two points at mutual distance one, with identical unary labels
+and no names, both satisfy $E^{>0}\top$. If their records coincide,
+a single point cannot retain this fact. Conversely, duplicating
+every point would invalidate the singleton interpretation of a
+name. A rectangle $(\{x\},\{x\},0)$ forces $q(x,x)=0$.
+
+\section{From formulas to records}
+Work over the scaled thresholds. Normalize duals by negation,
+using a list of distinct subterms, including the singleton terms
+for all occurring names. Give each record one truth bit for each
+term. In referring to a set of records we mean those with the
+specified bit pattern; the same index can be used for a set in
+an input model before compression. Include the following
+\emph{nonempty} sets in $\s$, omitting empty ones:
+\begin{itemize}
+\item all modal operands and all name singletons;
+\item for each $E^{>a}S$, its failure set $F=\{x:E^{>a}S
+\text{ has bit zero at }x\}$.
+\end{itemize}
+Each name is required to mark exactly one record, denoted $x_c$.
+Choose numbers $b_{ce}$ in $[0,H]\cap\NN$ for all ordered
+pairs of names, with $b_{cc}=0$. Form $\req$ from
+\[
+ (F,S,a)\quad\text{if both sides are nonempty},\qquad
+ (\{x_c\},\{x_e\},b_{ce})\quad\text{for all }c,e.
+\]
+In the symmetric case add reverses. Require
+$p(x_c,x_e)=b_{ce}$; the rectangle gives $q(x_c,x_e)\le b_{ce}$
+so both distances agree there.
+
+In addition to (i)--(ii) and the label rules, check Boolean term
+bits pointwise. Require the following for the modal bits:
+\begin{align}
+ E^{\le a} S\text{ at }x &\iff S\ne\varnothing
+                         \text{ and } r_S(x)\le a,\label{near}\\
+ E^{>a} S\text{ at }x &\ \Longrightarrow\
+             \exists y\in S\quad q(x,y)>a. \label{far}
+\end{align}
+For the missing direction of \eqref{far}, when the bit is zero
+and $S$ nonempty the failure rectangle gives $q(x,y)\le a$
+for every $y\in S$. Evaluate the outer formula on these bits,
+using set equality on all records, membership at $x_c$, and
+$b_{ce}$ for named distances. Require it to be true.
+
+\begin{lemma}\label{records}
+The tests are sufficient for satisfiability. Conversely a model
+as in Lemma~\ref{grid} gives a passing set of records, no two with
+the same string of bits and numerical labels.
+\end{lemma}
+\begin{proof}
+For sufficiency use Lemma~\ref{two}. Lift unary labels by projection;
+name the unique point over each $x_c$, unique by its zero rectangle.
+Induct on terms. For nonempty $S$, \eqref{p} gives
+$p(x,y)\ge r_S(x)$ for all $y\in S$, and (i) attains the bound.
+This proves \eqref{near} because the smaller distance is attained
+from every copy. The larger distance is also attained, giving
+\eqref{far} and its converse as above. Empty operands yield
+false in both cases. Projection is onto, so set equality is
+reflected as well as preserved. The named distances are exact.
+
+For necessity use actual truth bits and actual named distances.
+For each tracked nonempty set put
+\[
+ r_S(u)=\min_{v\in S}d(u,v),\qquad
+ l_S(u)=\min_{v\in S}d(v,u).
+\]
+These minima exist on the integer grid, without a finiteness
+assumption on the model. Merge precisely equal records, and
+write $f$ for the map to the set of realized records. Membership
+in each tracked set depends only on the bits. For all points,
+\begin{equation}\label{sandwich}
+ p(fu,fv)\le d(u,v)\le q(fu,fv).
+\end{equation}
+The first inequality follows from the two directed triangle
+inequalities for distances to sets and separation.
+Each rectangle bounds the original distance for every pair in
+its product, by failure of a far test or by definition on names.
+Taking minimizing points in the two sides and using two
+triangles proves the second inequality, also using $d\le H$.
+Thus actual minimizing witnesses give (i), the first inequality
+gives (ii), and actual far witnesses suffice for \eqref{far}.
+For names the coordinate for the singleton of $e$ gives the
+reverse bound $p(x_c,x_e)\ge d(c,e)$. All other checks follow
+from the interpretation. Symmetry is inherited when present.
+\end{proof}
+
+There are $O(n)$ bits and $O(n)$ coordinates of $O(n)$ bits
+each, hence at most $2^{O(n^2)}$ records. Lemmas~\ref{grid}--\ref{records}
+already give the small model bound and a nondeterministic
+exponential algorithm. The deterministic bound requires avoiding
+a search through arbitrary subsets of the record universe.
+
+\section{Deterministic elimination}
+We describe a branch by polynomially many bits and enumerate all
+branches deterministically. First choose the truth values of the
+outer atoms, checking the Boolean formula. Choose emptiness flags
+for the tracked sets, the full record of each name, and all
+$b_{ce}$. Check named membership and numerical atoms, the
+named $p$ tests, and the diagonal condition. Require the named
+records to survive. A singleton bit on any candidate record is
+true exactly when the record equals the chosen string for that
+name. This permits aliases. Require an empty flag to forbid
+membership and a nonempty flag to have a surviving member.
+True set equalities restrict every candidate; each false one
+requires some surviving record with different bits.
+
+The lists of coordinates and rectangles are now determined.
+The obstruction to deletion is (ii), a universal constraint on
+\emph{pairs}. Handle every zero rectangle by choosing a single
+full record to which both sides are restricted. Both sides are
+nonempty, and separation makes this necessary. For positive $w$
+the discrete term in \eqref{p} costs at most $w$. For each
+coordinate $g=r_S$ or $g=-l_S$ and each such rectangle choose
+an integer $m_g$ between $-H$ and $H$ (separately per rectangle).
+Impose only the unary restrictions
+\begin{equation}\label{sep}
+ g(u)\le w+m_g\quad(u\in A),\qquad
+ m_g\le g(v)\quad(v\in B').
+\end{equation}
+They imply (ii). Conversely for a passing family take
+$m_g=\min_{v\in B'}g(v)$ and use (ii) at a minimizing record.
+There are at most quadratically many rectangles and linearly
+many coordinates. All these choices therefore use polynomial space
+for the branch description.
+
+Generate all distinct strings satisfying the unary restrictions,
+including Boolean consistency, \eqref{near}, zero membership rules,
+bounds, and in the symmetric case equality of the two labels.
+Delete a record if it lacks a required witness in the current
+set, for either direction of (i) or any positive \eqref{far}.
+Repeat to stability. Check that the remaining set is nonempty
+and meets all survival requirements above. Accept if some
+branch passes.
+
+The numbers $p(x,y),q(x,y)$ used in this procedure depend only
+on the two strings and the fixed branch, not on the surviving
+set. In particular the coordinate labels are not recomputed
+during deletion. At stability (i) certifies them, since
+\eqref{p} gives the opposite inequalities against all members of
+each tracked set. Every accepting branch satisfies Lemma~\ref{records}.
+Conversely choose branch data from that lemma's realized records,
+including separators as in \eqref{sep}. No first deletion of
+a realized record is possible: it has witnesses among those
+records. Thus all final requirements pass. This monotonicity
+would not justify arbitrary pairwise consistency tests without
+the separation step.
+
+There are $2^{\mathrm{poly}(n)}$ branches. Each uses at most
+exponentially many deletion rounds and polynomially many scans
+of the record pairs per round, with polynomial-time arithmetic
+per pair. This proves the deterministic upper bounds.
+
+\section{Lower bound and scope}
+For completeness, reduce concept satisfiability with general
+$\mathcal{ALC}$ TBoxes, which is $\EX$-hard
+\cite[Theorem 6.4 in the linked text]{DL}. Such an instance
+asks for a nonempty concept under global inclusions; concepts
+use Boolean operations and existential restrictions along
+arbitrary binary roles (universal restrictions by duality).
+
+Introduce a set $P$ of object points and two marker sets
+$U_R,V_R$ per role. Write $N=E^{\le 1}$. Interpret concepts
+on $P$, translating Boolean operations literally and replacing
+$\exists R.C$ by
+\[
+ N\big(U_R\cap N(V_R\cap N(P\cap C^*))\big).
+\]
+Translate each inclusion $C\sqsubseteq D$ as
+$P\cap C^*\cap\neg D^*=\varnothing$, and demand
+$P\cap C_0^*\ne\varnothing$ for the queried concept. This has
+polynomial size. Any distance model yields a role relation
+on $P$ by the indicated three successive directed steps
+through the two marker sets. Induction verifies the translation
+on $P$; no assumption on spurious paths is needed in this direction.
+
+Conversely for every original role pair $(u,v)$ introduce two
+private fresh points, one of each marker kind for that role,
+and connect $u$ to the first, the first to the second, and
+the second to $v$. Give distinct connected points symmetric
+distance one and other distinct points distance two. This is a
+metric. Marker kinds and objects are disjoint in this construction,
+so self steps cannot be used; the only possible marked paths
+encode the intended ordered pairs, even for loops. The construction
+works in both triangular classes. This completes the proof of
+Theorem~\ref{main}.
+
+The theorem concerns arbitrary spaces of the indicated classes,
+not a prescribed Euclidean space, and does not allow a modal
+test requiring one witness in a specified annulus. It makes
+no separation assumption about deterministic and nondeterministic
+exponential time.
+
+\paragraph{Formal checks.}
+The companion \texttt{Key.lean} uses Lean 4.37.0 with \texttt{Std}.
+In \texttt{Layers.Data}, \texttt{Fits} expresses an upper bound
+on all terms of \eqref{p}; \texttt{p} is the least natural number
+satisfying it. The least available route cost is \texttt{q}.
+\texttt{Checks} needs only the two endpoint witnesses for each
+rectangle and its pair bound. The declarations \texttt{zero},
+\texttt{triangle}, \texttt{symmetric}, and \texttt{extremes}
+verify Lemma~\ref{two}. Under \texttt{Cover}, the integer model
+with its surjective record map, exact minima and valid rectangles,
+\texttt{contract} and \texttt{expand} verify \eqref{sandwich}.
+\texttt{Layers.Model.preserve} proves satisfaction equivalence
+by recursion for formulas whose tests are covered
+(\texttt{ready}): atoms are constant on fibres, singleton terms
+are pinned, nonempty near operands are tracked, failed far tests
+with nonempty operand have a covering rectangle, and named
+comparisons have the prescribed pair and singleton data.
+Boolean duals are expanded first.
+These are intermediate hypotheses on the record map.
+
+\paragraph{An unconditional integer-model theorem.}
+In \texttt{Layers.Grid}, \texttt{compression} takes only a model
+with triangular natural distances bounded by a positive $H$ and
+a formula. It constructs the new bounded triangular model, preserves
+symmetry if present, and proves that the formula has the same
+truth value. The construction \texttt{fields} includes the atomic
+sets, required name singletons, modal operands and far failure
+sets. Nonempty fields supply coordinates; membership itself is
+recoverable by testing for zero. In this semantic proof one can
+use \emph{all} valid rectangles between these sets with integer
+weights at most $H$: each additional rectangle still satisfies
+\eqref{sandwich}. Thresholds above the cap, if any, need only
+weight $H$ for a failure rectangle. The declarations
+\texttt{cover} and \texttt{prepared} discharge the record hypotheses.
+The map \texttt{encode} is injective by \texttt{injective}, and
+\texttt{width} gives one pair of entries in $[0,H]$ per field
+besides a layer bit. This semantic construction starts from a
+model, whereas the decision procedure uses only the specified
+polynomial list of rectangles and does not require a model as input.
+
+The real-to-grid argument apart from its slack inequalities,
+the translation and complexity estimates, and the hardness
+reduction are paper proofs. The pruning lemmas check the abstract
+deletion invariant and fixed point, not an implementation of the
+decision procedure. Run \texttt{sh verify.sh} with the indicated
+toolchain installed.
+
+\begin{thebibliography}{9}
+\bibitem{K}
+O. Kutz, F. Wolter, H. Sturm, N.-Y. Suzuki and M. Zakharyaschev.
+\href{https://doi.org/10.1145/635499.635504}{Logics of metric spaces}.
+\emph{ACM Trans. Comput. Log.} 4(2), 260--294, 2003.
+Page references are to the
+\href{https://www.inf.unibz.it/~okutz/resources/metric_tocl.pdf}{author manuscript}.
+\bibitem{J}
+H. Sturm, N.-Y. Suzuki, F. Wolter and M. Zakharyaschev.
+\href{https://doi.org/10.1007/3-540-40006-0_4}{Semi-qualitative reasoning about distances: a preliminary report}.
+\emph{JELIA 2000}, LNCS 1919, 37--56.
+\bibitem{KWZ}
+A. Kurucz, F. Wolter and M. Zakharyaschev.
+\href{https://nms.kcl.ac.uk/agi.kurucz/publi/metric.pdf}{Modal logics for metric spaces: open problems}.
+In \emph{We Will Show Them: Essays in Honour of Dov Gabbay},
+vol.~2, 193--208, 2005.
+\bibitem{KK}
+R. Kontchakov, A. Kurucz, F. Wolter and M. Zakharyaschev.
+\href{https://nms.kcl.ac.uk/agi.kurucz/publi/st.pdf\#page=27}{Spatial logic + temporal logic = ?}
+Author chapter, Theorems 1.10--1.11.
+\bibitem{W}
+F. Wolter and M. Zakharyaschev.
+\href{https://ijcai.org/proceedings/2003/181}{Reasoning about distances}.
+\emph{IJCAI 2003}, 1275--1280.
+\bibitem{DL}
+F. Baader, I. Horrocks, C. Lutz and U. Sattler.
+\href{https://www.cs.ox.ac.uk/people/ian.horrocks/dlbook/main.pdf}{Description Logics: A Textbook}.
+Online text, Section 6.1.
+\end{thebibliography}
+\end{document}

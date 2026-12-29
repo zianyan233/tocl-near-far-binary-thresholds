@@ -1,0 +1,32 @@
+{
+  "title": "Two layers suffice for near and far modalities with binary rational thresholds",
+  "status": "preprint",
+  "date": "2026-12-29",
+  "version": "1.0.0",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "LicenseRef-AllRightsReserved-NoClaude",
+  "verification": "Lean 4.37.0, Std only, sh verify.sh. 29 axiom reports. Layers.Grid.compression constructs a truth-preserving bounded integer model, retaining symmetry when present. Width and injectivity certify the record encoding. The full grid reduction, algorithm, time and size estimates, and hardness proof are on paper.",
+  "problemSources": [
+    {
+      "label": "Kutz, Wolter, Sturm, Suzuki and Zakharyaschev · ACM TOCL 4(2), 260–294 (2003), Section 6, Question (3), author version p. 32",
+      "url": "https://www.inf.unibz.it/~okutz/resources/metric_tocl.pdf#page=32"
+    },
+    {
+      "label": "Logics of metric spaces · journal DOI",
+      "url": "https://doi.org/10.1145/635499.635504"
+    },
+    {
+      "label": "Kurucz, Wolter and Zakharyaschev · Modal logics for metric spaces: open problems, Problem 1",
+      "url": "https://nms.kcl.ac.uk/agi.kurucz/publi/metric.pdf"
+    },
+    {
+      "label": "Kontchakov et al. · Spatial logic + temporal logic = ?, Theorems 1.10 and 1.11",
+      "url": "https://nms.kcl.ac.uk/agi.kurucz/publi/st.pdf#page=27"
+    }
+  ],
+  "scope": "[Kutz et al., Section 6, Question (3)](https://www.inf.unibz.it/~okutz/resources/metric_tocl.pdf#page=32). Satisfiability for MS# with binary nonnegative rational thresholds is ExpTime-complete over metric and directed triangular spaces. This includes nominals and strict and exact named comparisons. The NExpTime upper bounds without triangles already follow from their Theorem 5.1."
+}

@@ -1,0 +1,36 @@
+$ sh verify.sh
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Layers.Model.preserve {X I J U : Type} {M : Model U} {D : Data X I J} {f : U → X} (K : D.Cover M.d f) (g : Formula)
+  (hg : M.ready D f g) : (M.compressed D f).sat g ↔ M.sat g
+'Layers.Data.pin' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Data.dominates' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Data.zero' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Data.triangle' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Data.symmetric' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Data.extremes' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Data.near' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Data.far' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Data.contract' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Data.expand' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Data.checks' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Data.nearTransfer' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Data.farTransfer' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Data.onName' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Data.named' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Model.truth' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Model.preserve' depends on axioms: [propext, choice, Quot.sound]
+'Layers.slack' depends on axioms: [propext, choice, Quot.sound]
+'Layers.weakLower' depends on axioms: [propext, choice, Quot.sound]
+'Layers.separator' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Pruning.survives' does not depend on any axioms
+'Layers.Pruning.stable' does not depend on any axioms
+Layers.Grid.compression {U : Type} {M : Model U} {H : Nat} (G : Space M H) (g : Formula) :
+  Space (small G g) H ∧ (Symm M → Symm (small G g)) ∧ ((small G g).sat g ↔ M.sat g)
+'Layers.Grid.cover' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Grid.tracking' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Grid.prepared' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Grid.sym' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Grid.compression' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Grid.width' depends on axioms: [propext, choice, Quot.sound]
+'Layers.Grid.injective' depends on axioms: [propext, choice, Quot.sound]
+exit=0
