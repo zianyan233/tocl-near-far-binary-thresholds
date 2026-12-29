@@ -28,5 +28,5 @@
       "url": "https://nms.kcl.ac.uk/agi.kurucz/publi/st.pdf#page=27"
     }
   ],
-  "scope": "[Kutz et al., Section 6, Question (3)](https://www.inf.unibz.it/~okutz/resources/metric_tocl.pdf#page=32). Satisfiability for MS# with binary nonnegative rational thresholds is ExpTime-complete over metric and directed triangular spaces. This includes nominals and strict and exact named comparisons. The NExpTime upper bounds without triangles already follow from their Theorem 5.1."
+  "scope": "[Kutz et al., Section 6, Question (3)](https://www.inf.unibz.it/~okutz/resources/metric_tocl.pdf#page=32). Satisfiability for MS# with binary nonnegative rational thresholds is ExpTime-complete over metric and directed triangular spaces. This includes nominals and strict and exact named comparisons. The NExpTime upper bounds without triangles already follow from their Theorem 5.1. Refines the earlier copying construction (Kutz et al., §4.2 and §5, Step 4; two copies for metrics, three for directed distances) using polynomial-width binary distance-to-set records and scalar-separator elimination. No novelty claim for the metric two-layer idea itself."
 }

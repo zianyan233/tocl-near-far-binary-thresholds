@@ -35,7 +35,9 @@ the triangle inequality. This answers Question (3) in Section 6 of
 Kutz, Wolter, Sturm, Suzuki and Zakharyaschev. Numerical parameters
 are in binary. The key distinction is between the distance needed
 to realize a near witness and the distance allowed for a far one.
-We put each record in at most two layers. Within a layer we use
+Refining the copying construction of Kutz et al.\ (two copies in
+the metric case, three in the directed case), we put each record in at
+most two layers in both classes. Within a layer we use
 differences of distances to sets. Across layers we charge for a
 passage through one rectangle of pairs on which the formula forces
 an upper bound. Point names and zero bounds can identify the two
@@ -93,11 +95,19 @@ and distinguish the binary result for the \emph{different} pair
 $E^{\le a},E^{<a}$; see also \cite{W}. Existence outside a closed
 ball is not the negation of existence inside it. Our algorithm
 handles both existential tests, including zero, and strict tests
-between names. It does not use a bound on the number of distinct
-intermediate radii that is polynomial in their binary lengths.
+between names. In particular, Kutz et al.'s filtration uses a
+closure of intermediate radii and repairs near/far conflicts by
+copying points \cite[\S4.2, Step 4, Lemmas~4.8--4.9; proof of
+Theorem~5.2, Step 4, Lemmas~5.4--5.5]{K}.
+We retain that idea, but replace the radius closure by bounded
+forward and backward distance-to-set coordinates and use scalar
+separators for deterministic elimination. Our refinement yields
+two copies even in the directed triangular case.
 
 \section{An integer grid that preserves strict named tests}
-Multiply all distances and thresholds by the product of the input
+The original finite-model construction rounds to a finite
+radius set \cite[\S4.2, Step 2]{K}. Here a bounded integer grid
+avoids forming that radius closure. Multiply all distances and thresholds by the product of the input
 denominators. The thresholds are now integers, at most $B$ (take
 $B=0$ if none occur). Let $m$ be the number of distinct constant
 symbols occurring, $L=m+1$, and $H=LB+1$. Each number has $O(n)$
@@ -143,7 +153,11 @@ distances by both scale factors.
 \end{proof}
 
 \section{The two distances of a record}
-Here is a finite construction independent of the syntax. Fix
+The following numerical version of the copying method refines
+\cite[\S4.2, Step 4, and \S5, Step 4]{K}, with the two distance
+functions defined explicitly from records rather than by
+relational filtration. Here is a finite construction independent
+of the syntax. Fix
 a nonempty finite set $X$ of records. A list $\s$ of nonempty
 subsets of $X$ is given by membership bits. For $S\in\s$ each
 record $x$ has two labels $r_S(x),l_S(x)$ in $\{0,\ldots,H\}$,
