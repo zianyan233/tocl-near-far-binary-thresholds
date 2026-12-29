@@ -1,5 +1,7 @@
 # Two layers suffice for near and far modalities with binary rational thresholds
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25741629)
+
 **Independent preprint · 2026-12-29** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 [Kutz et al., Section 6, Question (3)](https://www.inf.unibz.it/~okutz/resources/metric_tocl.pdf#page=32). Satisfiability for MS# with binary nonnegative rational thresholds is ExpTime-complete over metric and directed triangular spaces. This includes nominals and strict and exact named comparisons. The NExpTime upper bounds without triangles already follow from their Theorem 5.1. This refines their existing copying technique (§4.2 and §5, Step 4; originally two copies in the metric construction and three in the directed one) using polynomial-width binary distance-to-set records and scalar-separator elimination. The two-layer construction in the metric case itself is not a new claim.
